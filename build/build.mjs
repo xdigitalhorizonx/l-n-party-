@@ -18,6 +18,37 @@ const STEPICON = [
  '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 40l6-22 10 10z"/><path d="M26 14c2-4 6-5 9-3M32 22c4-1 7 1 8 4M24 8l1 3M38 16l3-1M36 32l3 2"/></svg>',
 ];
 
+
+const PLAN_ES = [
+  ['<text x="112" y="440" class="lbl" text-anchor="middle">Head table</text>','<text x="46" y="508" class="lbl" text-anchor="start">Mesa principal</text>'],
+  ['<text x="112" y="462" class="sub" text-anchor="middle">+ backdrop</text>','<text x="46" y="530" class="sub" text-anchor="start">+ fondo con luces</text>'],
+  ['<text x="925" y="292" class="sub" text-anchor="middle">fully licensed</text>','<text x="925" y="292" class="sub" text-anchor="middle">licencia completa</text>'],
+  ['<text x="905" y="548" class="lbl" text-anchor="middle">Main entrance</text>','<text x="990" y="548" class="lbl" text-anchor="end">Entrada principal</text>'],
+  ['<text x="905" y="570" class="sub" text-anchor="middle">glass doors, step-free</text>','<text x="990" y="570" class="sub" text-anchor="end">puertas de vidrio, sin escalones</text>'],
+  ['aria-label="Guest seating"','aria-label="Mesas de invitados"'],
+  ['aria-label="Head table and backdrop"','aria-label="Mesa principal y fondo"'],
+  ['aria-label="Full bar"','aria-label="Bar completo"'],
+  ['aria-label="Three doors on the north wall"','aria-label="Tres puertas en la pared norte"'],
+  ['aria-label="DJ and speakers"','aria-label="Área de DJ y bocinas"'],
+  ['aria-label="Roll-up load-in door"','aria-label="Puerta enrollable de carga"'],
+  ['L&amp;N event hall, approximate floor plan','Salón de eventos L&amp;N, plano aproximado'],
+  ['Illustrative top-down sketch, not to scale. A long open hall: the head table and lighted backdrop on the west wall, a wood dance floor in the center, round guest tables around it, the bar in the northeast corner, three doors on the north wall, the DJ area on the north wall, a roll-up load-in door and the glass main entrance on the south wall facing the parking lot.','Croquis ilustrativo visto desde arriba, no está a escala. Un salón largo y abierto: la mesa principal y el fondo con luces en la pared oeste, una pista de baile de madera al centro, mesas redondas alrededor, el bar en la esquina noreste, tres puertas y el área de DJ en la pared norte, y una puerta enrollable de carga y la entrada principal de vidrio en la pared sur, frente al estacionamiento.'],
+  ['Illustrative layout, not to scale. Table count shows one possible setup.','Plano ilustrativo, no está a escala. Las mesas muestran un acomodo posible.'],
+  ['3 doors · restrooms / back','3 puertas · baños / servicio'],
+  ['wood, center of the room','de madera, al centro'],
+  ['glass doors, step-free','puertas de vidrio, sin escalones'],
+  ['roll-up door · load-in','puerta enrollable · carga'],
+  ['PARKING LOT · DORI WAY','ESTACIONAMIENTO · DORI WAY'],
+  ['DJ / band area','Área de DJ / banda'],
+  ['fully licensed','con licencia completa'],
+  ['Main entrance','Entrada principal'],
+  ['Head table','Mesa principal'],
+  ['Dance floor','Pista de baile'],
+  ['+ backdrop','+ fondo'],
+  ['>exit<','>salida<'],
+];
+const planFor = L => { let s = floorplan; if (L === 'es') for (const [en, es] of PLAN_ES) s = s.split(en).join(es); return s; };
+
 function page(L) {
   const t = T[L]; const base = L==='en' ? '' : '../'; const a = p => base + p;
   const self = L==='en' ? '/' : '/es/';
@@ -41,7 +72,9 @@ function page(L) {
 
   const zoneData = JSON.stringify(Object.fromEntries(Object.entries(t.zones).map(([k,v])=>[k,{...v,src:a(`assets/img/${v.img}.webp`)}])));
   const z0 = t.zones.dance;
-  const gal = [['05','Blue and silver quinceañera tables under a draped ceiling'],['01','Sarape runners, pink napkins and gold chargers with a light-up XV'],['04','Sage green tables with lotus centerpieces and a lighted backdrop'],['09','Black linens and chairs with a balloon arch backdrop'],['06','Gold and ivory tables with chandeliers and a projector screen'],['10','The open hall with draped ceiling, bar and dance floor']];
+  const gal = L === 'es'
+    ? [['05','Mesas de quinceañera en azul y plata bajo un techo drapeado'],['01','Caminos de sarape, servilletas rosas y bajoplatos dorados con un XV iluminado'],['04','Mesas verde salvia con centros de loto y un fondo con luces'],['09','Manteles y sillas negras con un arco de globos'],['06','Mesas en dorado y marfil con candelabros y una pantalla'],['10','El salón abierto con techo drapeado, bar y pista de baile']]
+    : [['05','Blue and silver quinceañera tables under a draped ceiling'],['01','Sarape runners, pink napkins and gold chargers with a light-up XV'],['04','Sage green tables with lotus centerpieces and a lighted backdrop'],['09','Black linens and chairs with a balloon arch backdrop'],['06','Gold and ivory tables with chandeliers and a projector screen'],['10','The open hall with draped ceiling, bar and dance floor']];
   const zoneKeys = ['dance','seating','head','bar','dj','doors','loadin','entry'];
   return `<!doctype html>
 <html lang="${L}">
@@ -66,8 +99,8 @@ function page(L) {
 <a class="skip" href="#main">${t.skip}</a>
 <header class="nav" id="top">
   <div class="nav__in">
-    <a class="nav__logo" href="${self}" aria-label="${esc(NAP.name)}"><img src="${a('assets/brand/ln-logo-primary-dark.svg')}" alt="L&amp;N Party Rentals and Event Hall" width="214" height="56"></a>
-    <nav aria-label="Main"><ul class="nav__links">${t.nav.map(([h,l])=>`<li><a href="${h}">${l}</a></li>`).join('')}</ul></nav>
+    <a class="nav__logo" href="${self}" aria-label="${esc(NAP.name)}"><img src="${a('assets/brand/ln-logo-primary-dark.svg')}" alt="${L === 'es' ? 'L&amp;N Party Rentals, renta para fiestas y salón de eventos' : 'L&amp;N Party Rentals and Event Hall'}" width="214" height="56"></a>
+    <nav aria-label="${L === 'es' ? 'Principal' : 'Main'}"><ul class="nav__links">${t.nav.map(([h,l])=>`<li><a href="${h}">${l}</a></li>`).join('')}</ul></nav>
     <div class="nav__end">
       <a class="nav__lang" href="${t.otherHref}" hreflang="${t.other}" lang="${t.other}">${t.otherLabel}</a>
       <a class="btn btn--gold btn--sm" href="#book">${t.navCta}</a>
@@ -91,7 +124,7 @@ function page(L) {
       <span class="spark spark--1"></span><span class="spark spark--2"></span>
     </div>
   </div>
-  <ul class="cred" aria-label="Highlights">${t.cred.map(([n,l])=>`<li><strong>${n}</strong><span>${l}</span></li>`).join('')}</ul>
+  <ul class="cred" aria-label="${L === 'es' ? 'Lo destacado' : 'Highlights'}">${t.cred.map(([n,l])=>`<li><strong>${n}</strong><span>${l}</span></li>`).join('')}</ul>
   <div class="ribbon" aria-label="${L==='en'?'Events we host':'Eventos que recibimos'}"><div class="ribbon__track">${[...t.events,...t.events].map((e,i)=>`<span${i>=t.events.length?' aria-hidden="true"':''}>${e}</span>`).join('')}</div></div>
 </section>
 
@@ -115,7 +148,7 @@ function page(L) {
   <div class="wrap">
     <header class="sec-head sec-head--light"><p class="kicker kicker--light">${t.mapKicker}</p><h2 id="map-h">${t.mapH}</h2><p>${t.mapP}</p></header>
     <div class="plan__grid">
-      <div class="plan__map">${floorplan.replace('<svg ','<svg id="floorplan" ').replace('role="img"','role="group"')}</div>
+      <div class="plan__map">${planFor(L).replace('<svg ','<svg id="floorplan" ').replace('role="img"','role="group"')}</div>
       <aside class="plan__panel" aria-live="polite">
         <div class="plan__photo"><img id="zoneImg" src="${a('assets/img/'+z0.img+'.webp')}" alt="${esc(z0.alt)}" width="1378" height="812" loading="lazy"></div>
         <h3 id="zoneT">${z0.t}</h3><p id="zoneP">${z0.p}</p>
@@ -203,7 +236,7 @@ function page(L) {
 
 <footer class="foot">
   <div class="wrap foot__grid">
-    <div class="foot__brand"><img src="${a('assets/brand/ln-logo-primary-dark.svg')}" alt="L&amp;N Party Rentals and Event Hall" width="240" height="63" loading="lazy"><p>Banquet Hall · Salón de Fiestas</p></div>
+    <div class="foot__brand"><img src="${a('assets/brand/ln-logo-primary-dark.svg')}" alt="${L === 'es' ? 'L&amp;N Party Rentals, renta para fiestas y salón de eventos' : 'L&amp;N Party Rentals and Event Hall'}" width="240" height="63" loading="lazy"><p>Banquet Hall · Salón de Fiestas</p></div>
     <address class="foot__nap"><strong>${esc(NAP.name)}</strong><br>${NAP.street}<br>${NAP.city}, ${NAP.region} ${NAP.zip}<br><a href="tel:${NAP.phoneE164}">${NAP.phoneDisplay}</a></address>
     <div class="foot__links"><p>${t.footSocial}</p><a href="${NAP.facebook}" rel="noopener" target="_blank">Facebook</a><a href="${NAP.instagram}" rel="noopener" target="_blank">Instagram</a><a href="${NAP.maps}" rel="noopener" target="_blank">${t.footMaps}</a><a href="${t.otherHref}" hreflang="${t.other}" lang="${t.other}">${t.otherLabel}</a></div>
   </div>
