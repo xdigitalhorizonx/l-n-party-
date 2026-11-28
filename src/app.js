@@ -25,8 +25,29 @@
     g.addEventListener('click', () => show(g.dataset.zone));
     g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(g.dataset.zone); } });
   });
-  chips.forEach(c => c.addEventListener('click', () => show(c.dataset.zone)));
-  show('dance');
+  // on phones the map scrolls sideways at a readable size: keep the chosen zone in view
+  const sc = d.getElementById('planScroll');
+  const center = (key, smooth) => {
+    if (!sc || sc.scrollWidth <= sc.clientWidth + 1) return;
+    const g = d.querySelector(`#floorplan .zone[data-zone="${key}"]`); if (!g) return;
+    const gb = g.getBoundingClientRect(), sb = sc.getBoundingClientRect();
+    sc.scrollTo({ left: sc.scrollLeft + gb.left - sb.left - (sc.clientWidth - gb.width) / 2, behavior: smooth && !reduce ? 'smooth' : 'auto' });
+  };
+  chips.forEach(c => c.addEventListener('click', () => { show(c.dataset.zone); center(c.dataset.zone, true); }));
+  show('dance'); center('dance', false);
+  let lastW = innerWidth; // mobile URL bars fire resize on scroll; only re-center when the width really changes
+  addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; const a = d.querySelector('.chip.is-active'); center(a ? a.dataset.zone : 'dance', false); }, { passive: true });
+
+  // review row scrolls sideways on phones: make it keyboard-focusable only when it actually scrolls
+  const rg = d.getElementById('revGrid');
+  const revFocus = () => { if (!rg) return; if (rg.scrollWidth > rg.clientWidth + 1) rg.tabIndex = 0; else rg.removeAttribute('tabindex'); };
+  revFocus(); addEventListener('resize', revFocus, { passive: true });
+
+  // phone action bar: hidden while the hero's own buttons are on screen
+  const mbar = d.querySelector('.mbar'), ctas = d.querySelector('.hero__ctas');
+  if (mbar && ctas && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => mbar.classList.toggle('is-on', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(ctas);
+  } else if (mbar) mbar.classList.add('is-on');
 
   // inquiry form -> prefilled text message or email (nothing is stored or sent by the site)
   const form = d.getElementById('inquiry');

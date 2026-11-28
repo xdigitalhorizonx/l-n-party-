@@ -22,7 +22,7 @@ en: {
   heroH1a: 'A party hall built for', heroH1b: 'big families', heroH1c: 'and bigger nights.',
   heroSub: 'Up to 300 guests, a fully licensed bar and a real dance floor on Dori Way, just off Hwy 50. Bring your own cooks. Rent the tables, chairs and décor from us.',
   ctaPrimary: 'Check your date', ctaCall: 'Call (775) 230-5254',
-  cred: [['5.0','on Google, 11 reviews'],['300','guests, up to'],['Bar','fully licensed'],['BYO','food and cooks welcome']],
+  cred: [['5.0','on Google, 11 reviews'],['300','guest capacity'],['Bar','fully licensed'],['BYO','food and cooks welcome']],
   events: ['Quinceañeras','Weddings','Sweet 16s','Graduations','Baby showers','Birthdays','Celebrations of life','Anniversaries','Bar mitzvahs'],
   twoKicker: 'Two ways to book', twoH: 'Rent the whole hall, or bring the party home.',
   hallCardH: 'The event hall', hallCardP: 'An open room for up to 300 with a wood dance floor, a fully licensed bar, room to decorate and a big parking lot. The space is yours: bring your family\'s cooks or the caterer you love.',
@@ -60,6 +60,7 @@ en: {
   ],
   galKicker: 'Real events at L&N', galH: 'Quinceañeras, showers and everything in between.',
   galCredit: 'Photos shared by guests on Google.',
+  mapSwipe: 'Swipe to see the whole room', revSwipe: 'Swipe for more reviews',
   revKicker: 'What guests say', revH: '5.0 on Google from 11 reviews.',
   reviews: [
     ['I booked my daughter\'s quinceañera there and it was amazing, the decorations were so beautiful and everyone there is so nice and friendly, would not change anything.','Teresa Rodríguez','Quinceañera'],
@@ -105,7 +106,7 @@ es: {
   heroH1a: 'Un salón hecho para', heroH1b: 'familias grandes', heroH1c: 'y fiestas más grandes.',
   heroSub: 'Hasta 300 invitados, bar con licencia completa y una pista de baile de verdad en Dori Way, junto a la Hwy 50. Trae a tus cocineros. Renta con nosotros las mesas, sillas y decoración.',
   ctaPrimary: 'Consulta tu fecha', ctaCall: 'Llama al (775) 230-5254',
-  cred: [['5.0','en Google, 11 reseñas'],['300','invitados, hasta'],['Bar','con licencia completa'],['Tu comida','y tus cocineros, bienvenidos']],
+  cred: [['5.0','en Google, 11 reseñas'],['300','invitados de capacidad'],['Bar','con licencia completa'],['Tu comida','y tus cocineros, bienvenidos']],
   events: ['Quinceañeras','Bodas','Sweet 16','Graduaciones','Baby showers','Cumpleaños','Celebraciones de vida','Aniversarios','Bar mitzvahs'],
   twoKicker: 'Dos formas de reservar', twoH: 'Renta el salón completo o llévate la fiesta a casa.',
   hallCardH: 'El salón de eventos', hallCardP: 'Un espacio abierto para hasta 300 personas con pista de baile de madera, bar con licencia completa, libertad para decorar y un estacionamiento amplio. El espacio es tuyo: trae a los cocineros de la familia o tu banquetero favorito.',
@@ -143,6 +144,7 @@ es: {
   ],
   galKicker: 'Eventos reales en L&N', galH: 'Quinceañeras, baby showers y mucho más.',
   galCredit: 'Fotos compartidas por invitados en Google.',
+  mapSwipe: 'Desliza para ver todo el salón', revSwipe: 'Desliza para ver más reseñas',
   revKicker: 'Lo que dicen', revH: '5.0 en Google con 11 reseñas.',
   reviews: [
     ['I booked my daughter\'s quinceañera there and it was amazing, the decorations were so beautiful and everyone there is so nice and friendly, would not change anything.','Teresa Rodríguez','Quinceañera'],

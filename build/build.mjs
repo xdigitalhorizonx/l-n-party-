@@ -148,14 +148,14 @@ function page(L) {
   <div class="wrap">
     <header class="sec-head sec-head--light"><p class="kicker kicker--light">${t.mapKicker}</p><h2 id="map-h">${t.mapH}</h2><p>${t.mapP}</p></header>
     <div class="plan__grid">
-      <div class="plan__map">${planFor(L).replace('<svg ','<svg id="floorplan" ').replace('role="img"','role="group"')}</div>
+      <div class="plan__map"><div class="plan__scroll" id="planScroll">${planFor(L).replace('<svg ','<svg id="floorplan" ').replace('role="img"','role="group"')}</div><p class="plan__hint" aria-hidden="true">${t.mapSwipe}</p></div>
+      <div class="plan__chips" role="group" aria-label="${t.mapKicker}">${zoneKeys.map(k=>`<button type="button" class="chip${k==='dance'?' is-active':''}" data-zone="${k}" aria-pressed="${k==='dance'}">${t.zones[k].t}</button>`).join('')}</div>
       <aside class="plan__panel" aria-live="polite">
         <div class="plan__photo"><img id="zoneImg" src="${a('assets/img/'+z0.img+'.webp')}" alt="${esc(z0.alt)}" width="1378" height="812" loading="lazy"></div>
         <h3 id="zoneT">${z0.t}</h3><p id="zoneP">${z0.p}</p>
         <p class="plan__note">${t.mapNote}</p>
       </aside>
     </div>
-    <div class="plan__chips" role="group" aria-label="${t.mapKicker}">${zoneKeys.map(k=>`<button type="button" class="chip${k==='dance'?' is-active':''}" data-zone="${k}" aria-pressed="${k==='dance'}">${t.zones[k].t}</button>`).join('')}</div>
   </div>
   <script id="zoneData" type="application/json">${zoneData}</script>
 </section>
@@ -186,7 +186,8 @@ function page(L) {
 <section class="rev band band--mist" aria-labelledby="rev-h">
   <div class="wrap">
     <header class="sec-head"><p class="kicker">${t.revKicker}</p><h2 id="rev-h"><span class="stars" aria-hidden="true">★★★★★</span> ${t.revH}</h2>${t.revNote?`<p>${t.revNote}</p>`:''}</header>
-    <div class="rev__grid">${t.reviews.map(([q,n,c])=>`<figure class="quote"><blockquote lang="en"><p>“${esc(q)}”</p></blockquote><figcaption><strong>${esc(n)}</strong><span>${esc(c)}</span></figcaption></figure>`).join('')}</div>
+    <div class="rev__grid" id="revGrid" role="region" aria-label="${t.revKicker}">${t.reviews.map(([q,n,c])=>`<figure class="quote"><blockquote lang="en"><p>“${esc(q)}”</p></blockquote><figcaption><strong>${esc(n)}</strong><span>${esc(c)}</span></figcaption></figure>`).join('')}</div>
+    <p class="rev__hint" aria-hidden="true">${t.revSwipe}</p>
     <p class="rev__more"><a class="link-arrow" href="${NAP.maps}" rel="noopener" target="_blank">${t.revLink}</a></p>
   </div>
 </section>

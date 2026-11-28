@@ -43,14 +43,14 @@ p{margin:0}
 .nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s,backdrop-filter .3s}
 .nav.is-solid{background:rgba(29,14,35,.92);backdrop-filter:blur(10px);box-shadow:0 8px 24px -16px rgba(0,0,0,.6)}
 .nav__in{width:min(1280px,100% - 2*clamp(16px,3vw,40px));margin-inline:auto;display:flex;align-items:center;gap:var(--sp-4);height:76px}
-.nav__logo img{height:48px;width:auto}
+.nav__logo{display:flex;align-items:center;min-height:48px}.nav__logo img{height:48px;width:auto}
 .nav__in>nav{margin-inline:auto}
 .nav__links{display:flex;gap:clamp(16px,2.4vw,34px);list-style:none;margin:0;padding:0}
 .nav__links a{color:#EDE3F0;text-decoration:none;font-weight:500;font-size:.98rem;position:relative;padding:6px 0}
 .nav__links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--champ);transform:scaleX(0);transition:transform .3s var(--ease)}
 .nav__links a:hover::after{transform:scaleX(1)}
 .nav__end{display:flex;align-items:center;gap:var(--sp-2)}
-.nav__lang{color:var(--champ);font-weight:600;font-size:.92rem;text-decoration:none;border-bottom:1px solid transparent}.nav__lang:hover{border-color:var(--champ)}
+.nav__lang{color:var(--champ);font-weight:600;font-size:.92rem;text-decoration:none;border-bottom:1px solid transparent;display:inline-flex;align-items:center;min-height:44px;padding:0 4px}.nav__lang:hover{border-color:var(--champ)}
 /* hero */
 .hero{position:relative;background:radial-gradient(120% 90% at 78% 30%,#4A2455 0%,var(--night-2) 42%,var(--night) 100%);color:var(--white);padding-top:76px;overflow:hidden;isolation:isolate}
 .hero__lights{position:absolute;inset:0;z-index:-1;pointer-events:none;background:
@@ -105,7 +105,9 @@ p{margin:0}
 .ticks li::before{content:"";flex:none;width:9px;height:9px;background:var(--gold);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);transform:translateY(-1px)}
 .offer .link-arrow{margin-top:auto;align-self:flex-start}
 /* floor plan */
-.plan__grid{display:grid;grid-template-columns:1.55fr 1fr;gap:var(--sp-4);align-items:stretch}
+.plan__grid{display:grid;grid-template-columns:1.55fr 1fr;grid-template-areas:"map panel" "chips chips";gap:var(--sp-4);align-items:stretch}
+.plan__map{grid-area:map}.plan__panel{grid-area:panel}.plan__chips{grid-area:chips}
+.plan__hint{display:none}.rev__hint{display:none}
 .plan__map{background:var(--pale);border-radius:var(--r);padding:clamp(10px,1.6vw,22px);box-shadow:0 30px 60px -30px rgba(0,0,0,.7);border:1px solid rgba(221,190,126,.35)}
 .plan__map svg{width:100%;height:auto;display:block}
 .plan__panel{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(221,190,126,.3);border-radius:var(--r);padding:var(--sp-3);display:flex;flex-direction:column;gap:var(--sp-2)}
@@ -114,7 +116,7 @@ p{margin:0}
 .plan__panel h3{color:var(--white);font-size:var(--step-2)}
 .plan__panel p{color:#E6DCEA}
 .plan__note{font-size:.88rem;margin-top:auto;color:var(--lilac)!important;font-style:italic}
-.plan__chips{display:grid;grid-template-columns:repeat(8,auto);justify-content:start;gap:10px;margin-top:var(--sp-3)}
+.plan__chips{display:grid;grid-template-columns:repeat(8,auto);justify-content:start;gap:10px}
 .chip{font:500 .92rem/1 var(--sans);color:#F2EAF4;background:transparent;border:1px solid rgba(221,190,126,.45);border-radius:999px;padding:10px 16px;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
 .chip:hover{border-color:var(--champ)}
 .chip.is-active{background:var(--champ);color:var(--night);border-color:var(--champ)}
@@ -240,11 +242,38 @@ p{margin:0}
   .mbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;position:fixed;inset:auto 0 0;z-index:60;background:rgba(20,9,24,.96);backdrop-filter:blur(8px);border-top:1px solid rgba(221,190,126,.3);padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px}
   .mbar a{display:grid;place-items:center;min-height:46px;border-radius:999px;color:#F2EAF4;text-decoration:none;font-weight:600;border:1px solid rgba(221,190,126,.4)}
   .mbar .mbar__main{background:var(--mar);color:var(--night);border-color:var(--mar)}
+  .js .mbar{transform:translateY(110%);visibility:hidden;transition:transform .35s var(--ease),visibility 0s .35s}
+  .js .mbar.is-on{transform:none;visibility:visible;transition:transform .35s var(--ease)}
+  /* floor plan: swipeable at a readable size, chips straight under the map */
+  .plan__grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"map" "chips" "panel";gap:var(--sp-3)}
+  .plan__map,.plan__panel,.plan__chips{min-width:0}
+  .plan__map{padding:6px}
+  .plan__scroll{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--lilac) transparent;border-radius:10px}
+  .plan__scroll svg{width:760px;max-width:none}
+  .plan__hint{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0 2px;font-size:.84rem;font-weight:500;color:var(--ink-2)}
+  .plan__hint::before{content:"←"}.plan__hint::after{content:"→"}
+  .chip{min-height:44px;padding:10px 12px;line-height:1.15}
+  .plan__photo{aspect-ratio:16/10;border-radius:90px 90px 10px 10px}
+  /* reviews: swipe row instead of three tall cards */
+  .rev__grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-20px;padding:4px 20px 18px;scroll-padding-inline:20px;scrollbar-width:none}
+  .rev__grid::-webkit-scrollbar{display:none}
+  .quote{flex:0 0 84%;scroll-snap-align:start;padding:var(--sp-3)}
+  .quote:hover{transform:none}
+  .rev__hint{display:flex;gap:10px;align-items:center;margin-top:4px;font-size:.84rem;font-weight:500;color:var(--orchid)}.rev__hint::after{content:"→"}
+  /* bigger tap areas */
+  .link-arrow{padding-top:14px}
+  .contact a,.rent__foot a{position:relative}
+  .contact a::before,.rent__foot a::before{content:"";position:absolute;inset:-10px -2px}
+  .foot__links{gap:0}.foot__links a{display:inline-block;padding:9px 0}
+  .foot__nap a{display:inline-block;padding:9px 0}
 }
 @media (max-width:560px){
   .form{grid-template-columns:1fr}.form__row--half{grid-column:1/-1}.form__actions{grid-template-columns:1fr}
   .plan__chips{grid-template-columns:repeat(2,1fr)}
-  .rent__grid{grid-template-columns:1fr}
+  .rent__grid{grid-template-columns:1fr;gap:12px}
+  .rcard{display:grid;grid-template-columns:56px 1fr;column-gap:16px;align-items:start;padding:18px}
+  .rcard__ic{width:56px;height:62px;margin:0;grid-row:span 2}.rcard__ic svg{width:32px;height:32px}
+  .rcard h3{margin:2px 0 4px}
   .ticks{grid-template-columns:1fr}
   .contact div{grid-template-columns:1fr;gap:2px}
   .foot__grid{grid-template-columns:1fr}
