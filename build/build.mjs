@@ -57,7 +57,7 @@ function page(L) {
     { '@type':['EventVenue','LocalBusiness'], '@id':'/#business', name:NAP.name,
       alternateName:['L&N Party Rentals & Banquet Hall','L&N Banquet Hall – Salón de Fiestas'],
       description: T.en.desc, url:'/', telephone:NAP.phoneE164, email:NAP.email,
-      image:['/assets/img/gbp-08.webp','/assets/img/gbp-02.webp'], logo:'/assets/brand/ln-icon.svg',
+      image:['/assets/img/og-ceremony-sage-green.jpg','/assets/img/gbp-02.webp'], logo:'/assets/brand/ln-icon.svg',
       address:{'@type':'PostalAddress',streetAddress:NAP.street,addressLocality:NAP.city,addressRegion:NAP.region,postalCode:NAP.zip,addressCountry:'US'},
       geo:{'@type':'GeoCoordinates',latitude:NAP.lat,longitude:NAP.lng},
       maximumAttendeeCapacity:300, areaServed:[{'@type':'City',name:'Carson City, NV'},{'@type':'AdministrativeArea',name:'Carson Valley, NV'}],
@@ -73,8 +73,8 @@ function page(L) {
   const zoneData = JSON.stringify(Object.fromEntries(Object.entries(t.zones).map(([k,v])=>[k,{...v,src:a(`assets/img/${v.img}.webp`)}])));
   const z0 = t.zones.dance;
   const gal = L === 'es'
-    ? [['05','Mesas de quinceañera en azul y plata bajo un techo drapeado'],['01','Caminos de sarape, servilletas rosas y bajoplatos dorados con un XV iluminado'],['04','Mesas verde salvia con centros de loto y un fondo con luces'],['09','Manteles y sillas negras con un arco de globos'],['06','Mesas en dorado y marfil con candelabros y una pantalla'],['10','El salón abierto con techo drapeado, bar y pista de baile']]
-    : [['05','Blue and silver quinceañera tables under a draped ceiling'],['01','Sarape runners, pink napkins and gold chargers with a light-up XV'],['04','Sage green tables with lotus centerpieces and a lighted backdrop'],['09','Black linens and chairs with a balloon arch backdrop'],['06','Gold and ivory tables with chandeliers and a projector screen'],['10','The open hall with draped ceiling, bar and dance floor']];
+    ? [['head-table-burgundy-gold','Mesa principal en vino y dorado con letrero Mr & Mrs y un LOVE iluminado'],['ceremony-sage-green','Ceremonia en verde salvia con sillas chiavari, candelabro y fondo de luces'],['quince-pink-gold-tables','Mesas de quinceañera en rosa y dorado con un trono y fondo de luces'],['baby-shower-pink-tables','Mesas rosas de baby shower alrededor de la pista de baile blanca'],['sweet16-head-table','Mesa principal de 16 años en rosa y dorado detrás de la pista de baile'],['lavender-floral-arch','Arco floral lavanda frente a sillas y un fondo para ceremonia']]
+    : [['head-table-burgundy-gold','Burgundy and gold head table with a Mr & Mrs sign and a lighted LOVE marquee'],['ceremony-sage-green','Sage green ceremony setup with chiavari chairs, a chandelier and a string-light backdrop'],['quince-pink-gold-tables','Pink and gold quinceañera tables with a throne and lighted backdrop'],['baby-shower-pink-tables','Pink baby shower tables around the white dance floor'],['sweet16-head-table','Pink and gold sweet 16 head table behind the dance floor'],['lavender-floral-arch','Lavender floral arch framing chairs and a ceremony backdrop']];
   const zoneKeys = ['dance','seating','head','bar','dj','doors','loadin','entry'];
   return `<!doctype html>
 <html lang="${L}">
@@ -86,7 +86,7 @@ function page(L) {
 <!-- PREVIEW: remove noindex at launch, add canonical + absolute schema URLs once the domain is set -->
 <meta name="robots" content="noindex, nofollow">
 <link rel="alternate" hreflang="en" href="/"><link rel="alternate" hreflang="es" href="/es/"><link rel="alternate" hreflang="x-default" href="/">
-<meta property="og:type" content="website"><meta property="og:title" content="${esc(t.title)}"><meta property="og:description" content="${esc(t.desc)}"><meta property="og:image" content="${a('assets/img/gbp-08.webp')}"><meta property="og:locale" content="${L==='en'?'en_US':'es_US'}">
+<meta property="og:type" content="website"><meta property="og:title" content="${esc(t.title)}"><meta property="og:description" content="${esc(t.desc)}"><meta property="og:image" content="${a('assets/img/og-ceremony-sage-green.jpg')}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="${L==='en'?'en_US':'es_US'}">
 <meta name="theme-color" content="#24122B">
 <link rel="icon" href="${a('assets/brand/favicon.svg')}" type="image/svg+xml"><link rel="apple-touch-icon" href="${a('assets/brand/apple-touch-icon-180.png')}">
 <link rel="preload" href="${a('assets/fonts/playfair-display-latin-wght-normal.woff2')}" as="font" type="font/woff2" crossorigin>
@@ -118,9 +118,9 @@ function page(L) {
       <div class="hero__ctas"><a class="btn btn--marigold" href="#book">${t.ctaPrimary}</a><a class="btn btn--ghost" href="tel:${NAP.phoneE164}">${t.ctaCall}</a></div>
     </div>
     <div class="hero__arches" aria-hidden="true">
-      <figure class="arch arch--a"><img src="${a('assets/img/gbp-05.webp')}" alt="" width="838" height="836" fetchpriority="high"></figure>
-      <figure class="arch arch--b"><img src="${a('assets/img/gbp-01.webp')}" alt="" width="838" height="836"></figure>
-      <figure class="arch arch--c"><img src="${a('assets/img/gbp-06.webp')}" alt="" width="838" height="836"></figure>
+      <figure class="arch arch--a"><img src="${a('assets/img/ceremony-sage-green.webp')}" alt="" width="1200" height="1200" fetchpriority="high"></figure>
+      <figure class="arch arch--b"><img src="${a('assets/img/xv-red-white-backdrop.webp')}" alt="" width="1200" height="1600"></figure>
+      <figure class="arch arch--c"><img src="${a('assets/img/ceremony-lavender.webp')}" alt="" width="1200" height="1600"></figure>
       <span class="spark spark--1"></span><span class="spark spark--2"></span>
     </div>
   </div>
@@ -133,11 +133,11 @@ function page(L) {
     <header class="sec-head"><p class="kicker">${t.twoKicker}</p><h2 id="two-h">${t.twoH}</h2></header>
     <div class="two__grid">
       <article class="offer">
-        <div class="offer__img"><img src="${a('assets/img/gbp-04.webp')}" alt="${esc(t.zones.head.alt)}" width="871" height="836" loading="lazy"></div>
+        <div class="offer__img"><img src="${a('assets/img/quince-pink-gold-tables.webp')}" alt="${esc(t.hallImgAlt)}" width="1200" height="1600" loading="lazy"></div>
         <div class="offer__body"><h3>${t.hallCardH}</h3><p>${t.hallCardP}</p><ul class="ticks">${t.hallCardList.map(x=>`<li>${x}</li>`).join('')}</ul><a class="link-arrow" href="#book">${t.hallCardCta}</a></div>
       </article>
       <article class="offer">
-        <div class="offer__img"><img src="${a('assets/img/gbp-09.webp')}" alt="${esc(t.rentImgAlt)}" width="944" height="708" loading="lazy"></div>
+        <div class="offer__img"><img src="${a('assets/img/lavender-floral-arch.webp')}" alt="${esc(t.rentImgAlt)}" width="1200" height="1600" loading="lazy"></div>
         <div class="offer__body"><h3>${t.rentCardH}</h3><p>${t.rentCardP}</p><ul class="ticks">${t.rentCardList.map(x=>`<li>${x}</li>`).join('')}</ul><a class="link-arrow" href="#rentals">${t.rentCardCta}</a></div>
       </article>
     </div>
@@ -151,7 +151,7 @@ function page(L) {
       <div class="plan__map"><div class="plan__scroll" id="planScroll">${planFor(L).replace('<svg ','<svg id="floorplan" ').replace('role="img"','role="group"')}</div><p class="plan__hint" aria-hidden="true">${t.mapSwipe}</p></div>
       <div class="plan__chips" role="group" aria-label="${t.mapKicker}">${zoneKeys.map(k=>`<button type="button" class="chip${k==='dance'?' is-active':''}" data-zone="${k}" aria-pressed="${k==='dance'}">${t.zones[k].t}</button>`).join('')}</div>
       <aside class="plan__panel" aria-live="polite">
-        <div class="plan__photo"><img id="zoneImg" src="${a('assets/img/'+z0.img+'.webp')}" alt="${esc(z0.alt)}" width="1378" height="812" loading="lazy"></div>
+        <div class="plan__photo"><img id="zoneImg" src="${a('assets/img/'+z0.img+'.webp')}" alt="${esc(z0.alt)}" width="1200" height="1600" loading="lazy"></div>
         <h3 id="zoneT">${z0.t}</h3><p id="zoneP">${z0.p}</p>
         <p class="plan__note">${t.mapNote}</p>
       </aside>
@@ -178,7 +178,7 @@ function page(L) {
 <section class="gal band band--night" aria-labelledby="gal-h">
   <div class="wrap">
     <header class="sec-head sec-head--light"><p class="kicker kicker--light">${t.galKicker}</p><h2 id="gal-h">${t.galH}</h2></header>
-    <div class="gal__grid">${gal.map(([n,alt],i)=>`<figure class="gal__item gal__item--${i+1}"><img src="${a('assets/img/gbp-'+n+'.webp')}" alt="${esc(alt)}" loading="lazy" width="900" height="840"></figure>`).join('')}</div>
+    <div class="gal__grid">${gal.map(([n,alt],i)=>`<figure class="gal__item gal__item--${i+1}"><img src="${a('assets/img/'+n+'.webp')}" alt="${esc(alt)}" loading="lazy" width="1200" height="1600"></figure>`).join('')}</div>
     <p class="gal__credit">${t.galCredit}</p>
   </div>
 </section>
