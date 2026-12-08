@@ -243,7 +243,7 @@ function page(L) {
     <address class="foot__nap"><strong>${esc(NAP.name)}</strong><br>${NAP.street}<br>${NAP.city}, ${NAP.region} ${NAP.zip}<br><a href="tel:${NAP.phoneE164}">${NAP.phoneDisplay}</a></address>
     <div class="foot__links"><p>${t.footSocial}</p><a href="${NAP.facebook}" rel="noopener" target="_blank">Facebook</a><a href="${NAP.instagram}" rel="noopener" target="_blank">Instagram</a><a href="${NAP.maps}" rel="noopener" target="_blank">${t.footMaps}</a><a href="${t.otherHref}" hreflang="${t.other}" lang="${t.other}">${t.otherLabel}</a></div>
   </div>
-  <p class="foot__legal wrap">© <span id="yr">2026</span> ${esc(NAP.name)}. ${t.rights}</p>
+  <div class="foot__legal wrap"><p>© <span id="yr">2026</span> ${esc(NAP.name)}. ${t.rights}</p><p class="foot__credit">${t.powered} <a href="https://digitalhorizon.dev/" rel="noopener" target="_blank">Digital Horizon</a></p></div>
 </footer>
 <nav class="mbar" aria-label="${L==='en'?'Quick actions':'Acciones rápidas'}"><a href="tel:${NAP.phoneE164}">${t.bar[0]}</a><a href="sms:${NAP.phoneE164}">${t.bar[1]}</a><a href="#book" class="mbar__main">${t.bar[2]}</a></nav>
 <div class="egg" id="egg" aria-hidden="true"><div class="egg__flags"></div><p class="egg__msg">${t.egg}</p></div>

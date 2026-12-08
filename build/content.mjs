@@ -91,7 +91,7 @@ en: {
     privacy:'This form doesn\'t store anything. It opens your messages or email app with your details filled in, ready to send to L&N.',err:'Please add your name and either a phone number or a date.',choose:'Choose one',
     smsIntro:'Hi L&N! Event inquiry from the website.',lbl:{name:'Name',phone:'Phone',date:'Date',guests:'Guests',type:'Event',need:'Need',msg:'Notes'}},
   contactH: 'Visit or call', hoursLabel: 'Tours', hours: 'By appointment',
-  footSocial: 'Follow along', footMaps: 'Get directions', rights: 'All rights reserved.',
+  footSocial: 'Follow along', footMaps: 'Get directions', rights: 'All rights reserved.', powered: 'Powered by',
   bar: ['Call','Text','Date'],
   egg: '¡Que viva la fiesta!',
 },
@@ -176,7 +176,7 @@ es: {
     privacy:'Este formulario no guarda nada. Abre tu app de mensajes o correo con tus datos listos para enviar a L&N.',err:'Agrega tu nombre y un teléfono o una fecha.',choose:'Elige uno',
     smsIntro:'¡Hola L&N! Consulta de evento desde la página web.',lbl:{name:'Nombre',phone:'Teléfono',date:'Fecha',guests:'Invitados',type:'Evento',need:'Necesito',msg:'Notas'}},
   contactH: 'Visítanos o llama', hoursLabel: 'Visitas', hours: 'Con cita',
-  footSocial: 'Síguenos', footMaps: 'Cómo llegar', rights: 'Todos los derechos reservados.',
+  footSocial: 'Síguenos', footMaps: 'Cómo llegar', rights: 'Todos los derechos reservados.', powered: 'Impulsado por',
   bar: ['Llamar','Mensaje','Fecha'],
   egg: '¡Que viva la fiesta!',
 }};
