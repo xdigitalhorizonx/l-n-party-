@@ -3,6 +3,7 @@ import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath }
 import { T, NAP } from './content.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
+const SITE = 'https://www.lnpartyrentals.com'; // canonical host; the bare domain redirects here
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const floorplan = fs.readFileSync(path.join(ROOT,'assets/map/ln-floorplan-approx.svg'),'utf8');
 
@@ -53,13 +54,13 @@ const planFor = L => { let s = floorplan; if (L === 'es') for (const [en, es] of
 
 function page(L) {
   const t = T[L]; const base = L==='en' ? '' : '../'; const a = p => base + p;
-  const self = L==='en' ? '/' : '/es/';
-  const faqLd = { '@type':'FAQPage','@id':self+'#faq','mainEntity': t.faq.map(([q,ans])=>({'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':ans}})) };
+  const self = L==='en' ? '/' : '/es/'; const url = SITE + self;
+  const faqLd = { '@type':'FAQPage','@id':url+'#faq','mainEntity': t.faq.map(([q,ans])=>({'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':ans}})) };
   const ld = { '@context':'https://schema.org', '@graph':[
-    { '@type':['EventVenue','LocalBusiness'], '@id':'/#business', name:NAP.name,
+    { '@type':['EventVenue','LocalBusiness'], '@id':SITE+'/#business', name:NAP.name,
       alternateName:['L&N Party Rentals & Banquet Hall','L&N Banquet Hall – Salón de Fiestas'],
-      description: T.en.desc, url:'/', telephone:NAP.phoneE164, email:NAP.email,
-      image:['/assets/img/og-ceremony-sage-green.jpg','/assets/img/gbp-02.webp'], logo:'/assets/brand/ln-icon.svg',
+      description: T.en.desc, url:SITE+'/', telephone:NAP.phoneE164, email:NAP.email,
+      image:[SITE+'/assets/img/og-ceremony-sage-green.jpg',SITE+'/assets/img/gbp-02.webp'], logo:SITE+'/assets/brand/ln-icon.svg',
       address:{'@type':'PostalAddress',streetAddress:NAP.street,addressLocality:NAP.city,addressRegion:NAP.region,postalCode:NAP.zip,addressCountry:'US'},
       geo:{'@type':'GeoCoordinates',latitude:NAP.lat,longitude:NAP.lng},
       maximumAttendeeCapacity:300, areaServed:[{'@type':'City',name:'Carson City, NV'},{'@type':'AdministrativeArea',name:'Carson Valley, NV'}],
@@ -68,8 +69,8 @@ function page(L) {
       makesOffer:['Event hall rental','Table and chair rentals','Glassware and plate rentals','Décor rentals','Tent rentals'].map(n=>({'@type':'Offer',itemOffered:{'@type':'Service',name:n}})),
       founder:[{'@type':'Person',name:'Norma Reddick'},{'@type':'Person',name:'Les Reddick'}],
       sameAs:[NAP.facebook,NAP.instagram] },
-    { '@type':'WebSite','@id':'/#website', url:'/', name:NAP.name, inLanguage:['en','es'], publisher:{'@id':'/#business'} },
-    { '@type':'WebPage','@id':self+'#webpage', url:self, name:t.title, description:t.desc, inLanguage:L, isPartOf:{'@id':'/#website'}, about:{'@id':'/#business'} },
+    { '@type':'WebSite','@id':SITE+'/#website', url:SITE+'/', name:NAP.name, inLanguage:['en','es'], publisher:{'@id':SITE+'/#business'} },
+    { '@type':'WebPage','@id':url+'#webpage', url, name:t.title, description:t.desc, inLanguage:L, isPartOf:{'@id':SITE+'/#website'}, about:{'@id':SITE+'/#business'} },
     faqLd ]};
 
   const zoneData = JSON.stringify(Object.fromEntries(Object.entries(t.zones).map(([k,v])=>[k,{...v,src:a(`assets/img/${v.img}.webp`)}])));
@@ -85,10 +86,10 @@ function page(L) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(t.title)}</title>
 <meta name="description" content="${esc(t.desc)}">
-<!-- PREVIEW: remove noindex at launch, add canonical + absolute schema URLs once the domain is set -->
-<meta name="robots" content="noindex, nofollow">
-<link rel="alternate" hreflang="en" href="/"><link rel="alternate" hreflang="es" href="/es/"><link rel="alternate" hreflang="x-default" href="/">
-<meta property="og:type" content="website"><meta property="og:title" content="${esc(t.title)}"><meta property="og:description" content="${esc(t.desc)}"><meta property="og:image" content="${a('assets/img/og-ceremony-sage-green.jpg')}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="${L==='en'?'en_US':'es_US'}">
+<link rel="canonical" href="${url}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="alternate" hreflang="en" href="${SITE}/"><link rel="alternate" hreflang="es" href="${SITE}/es/"><link rel="alternate" hreflang="x-default" href="${SITE}/">
+<meta property="og:type" content="website"><meta property="og:url" content="${url}"><meta property="og:site_name" content="${esc(NAP.name)}"><meta property="og:title" content="${esc(t.title)}"><meta property="og:description" content="${esc(t.desc)}"><meta property="og:image" content="${SITE}/assets/img/og-ceremony-sage-green.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="${L==='en'?'en_US':'es_US'}"><meta property="og:locale:alternate" content="${L==='en'?'es_US':'en_US'}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#24122B">
 <link rel="icon" href="${a('assets/brand/favicon.svg')}" type="image/svg+xml"><link rel="apple-touch-icon" href="${a('assets/brand/apple-touch-icon-180.png')}">
 <link rel="preload" href="${a('assets/fonts/playfair-display-latin-wght-normal.woff2')}" as="font" type="font/woff2" crossorigin>
@@ -260,6 +261,57 @@ fs.copyFileSync(path.join(ROOT,'src/styles.css'), path.join(DIST,'styles.css'));
 fs.copyFileSync(path.join(ROOT,'src/app.js'), path.join(DIST,'app.js'));
 fs.writeFileSync(path.join(DIST,'index.html'), page('en'));
 fs.writeFileSync(path.join(DIST,'es/index.html'), page('es'));
-fs.writeFileSync(path.join(DIST,'robots.txt'), 'User-agent: *\nDisallow: /\n# PREVIEW: replace at launch with Allow + Sitemap\n');
+fs.writeFileSync(path.join(DIST,'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+
+// sitemap.xml: both language versions, each pointing at the other
+const PAGES = [['en','/'],['es','/es/']];
+const alts = PAGES.map(([l,p]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${p}"/>`).join('') + `<xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/"/>`;
+fs.writeFileSync(path.join(DIST,'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${PAGES.map(([,p]) => `  <url><loc>${SITE}${p}</loc>${alts}</url>`).join('\n')}
+</urlset>
+`);
+
+// llms.txt: plain-language summary for AI assistants, written from the same copy as the pages
+const E = T.en;
+fs.writeFileSync(path.join(DIST,'llms.txt'), `# ${NAP.name}
+
+> ${E.desc}
+
+${NAP.name} is a family-run event hall (banquet hall, salón de fiestas) and party rental company at ${NAP.street}, ${NAP.city}, ${NAP.region} ${NAP.zip}, off Hwy 50 at Lompa Lane. ${E.famP1} The website is in English and Spanish.
+
+## Key facts
+
+- Address: ${NAP.street}, ${NAP.city}, ${NAP.region} ${NAP.zip}
+- Phone (call or text): ${NAP.phoneDisplay}
+- Email: ${NAP.email}
+- Tours: by appointment
+- Capacity: up to 300 guests
+- Hall: ${E.hallCardList.slice(1).join(', ').toLowerCase()}, large parking lot
+- Food: family cooks and outside caterers are welcome
+- Events hosted: ${E.events.join(', ')}
+- Rentals, for the hall or your own location: ${E.rentItems.map(r => r[1].toLowerCase()).join(', ')}
+- Pricing: by quote, based on the date, guest count and rentals
+- Languages: English and Spanish
+
+## Pages
+
+- [Home (English)](${SITE}/): the hall, an interactive floor plan, rentals, photos, reviews, FAQ and the date inquiry form
+- [Inicio (Español)](${SITE}/es/): the same page in Spanish
+
+## How booking works
+
+${E.steps.map(([h,p], i) => `${i+1}. ${h}. ${p}`).join('\n')}
+
+## Frequently asked questions
+
+${E.faq.map(([q,ans]) => `- ${q} ${ans}`).join('\n')}
+
+## Elsewhere
+
+- [Facebook](${NAP.facebook})
+- [Instagram](${NAP.instagram})
+- [Directions on Google Maps](${NAP.maps})
+`);
 // vercel.json lives at the repo root
 console.log('built', fs.readdirSync(DIST));

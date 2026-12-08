@@ -8,11 +8,14 @@ Built by Digital Horizon. English at `/`, Spanish at `/es/`.
 No dependencies. `node build/build.mjs` writes the static site to `dist/` (Vercel runs this on deploy).
 
 - `build/content.mjs`: all copy, English + Spanish, plus the business details (NAP).
-- `build/build.mjs`: page template, JSON-LD, robots.txt.
+- `build/build.mjs`: page template, JSON-LD, robots.txt, sitemap.xml, llms.txt.
 - `src/styles.css`, `src/app.js`: styles and interactions (GSAP + ScrollTrigger, self-hosted).
 - `assets/`: photos, fonts, logo, floor plan.
 
-## Before launch
+## Search and AI crawlers
 
-- Preview is set to noindex (meta, robots.txt, X-Robots-Tag). Remove at launch.
-- Add canonical, absolute hreflang and absolute schema URLs once the domain is known.
+Launched on https://www.lnpartyrentals.com (set as `SITE` in `build/build.mjs`; the bare domain redirects there).
+
+- `build/build.mjs` writes `robots.txt`, `sitemap.xml` (both languages, with hreflang) and `llms.txt` (a plain-text summary for AI assistants, built from the page copy).
+- Pages carry a canonical link, absolute hreflang and absolute schema URLs.
+- `vercel.json` sends `X-Robots-Tag: noindex` on every host except www.lnpartyrentals.com, so the vercel.app copies stay out of search.
