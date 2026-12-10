@@ -53,6 +53,8 @@ const PLAN_ES = [
 const planFor = L => { let s = floorplan; if (L === 'es') for (const [en, es] of PLAN_ES) s = s.split(en).join(es); return s; };
 
 function page(L) {
+  // phones get the 600px copy of each photo (assets/img/<name>-600.webp)
+  const rs = (n, sizes, w = 1200, tiny = false) => `src="${a(`assets/img/${n}.webp`)}" srcset="${tiny ? a(`assets/img/${n}-400.webp`) + ' 400w, ' : ''}${a(`assets/img/${n}-600.webp`)} 600w, ${a(`assets/img/${n}.webp`)} ${w}w" sizes="${sizes}"`;
   const t = T[L]; const base = L==='en' ? '' : '../'; const a = p => base + p;
   const self = L==='en' ? '/' : '/es/'; const url = SITE + self;
   const faqLd = { '@type':'FAQPage','@id':url+'#faq','mainEntity': t.faq.map(([q,ans])=>({'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':ans}})) };
@@ -68,12 +70,12 @@ function page(L) {
       knowsLanguage:['en','es'],
       makesOffer:['Event hall rental','Table and chair rentals','Glassware and plate rentals','Décor rentals','Tent rentals'].map(n=>({'@type':'Offer',itemOffered:{'@type':'Service',name:n}})),
       founder:[{'@type':'Person',name:'Norma Reddick'},{'@type':'Person',name:'Les Reddick'}],
-      sameAs:[NAP.facebook,NAP.instagram] },
+      hasMap:NAP.gbp, sameAs:[NAP.gbp,NAP.facebook,NAP.instagram] },
     { '@type':'WebSite','@id':SITE+'/#website', url:SITE+'/', name:NAP.name, inLanguage:['en','es'], publisher:{'@id':SITE+'/#business'} },
     { '@type':'WebPage','@id':url+'#webpage', url, name:t.title, description:t.desc, inLanguage:L, isPartOf:{'@id':SITE+'/#website'}, about:{'@id':SITE+'/#business'} },
     faqLd ]};
 
-  const zoneData = JSON.stringify(Object.fromEntries(Object.entries(t.zones).map(([k,v])=>[k,{...v,src:a(`assets/img/${v.img}.webp`)}])));
+  const zoneData = JSON.stringify(Object.fromEntries(Object.entries(t.zones).map(([k,v])=>[k,{...v,src:a(`assets/img/${v.img}-600.webp`)}])));
   const z0 = t.zones.dance;
   const gal = L === 'es'
     ? [['head-table-burgundy-gold','Mesa principal en vino y dorado con letrero Mr & Mrs y un LOVE iluminado'],['ceremony-sage-green','Ceremonia en verde salvia con sillas chiavari, candelabro y fondo de luces'],['quince-pink-gold-tables','Mesas de quinceañera en rosa y dorado con un trono y fondo de luces'],['baby-shower-pink-tables','Mesas rosas de baby shower alrededor de la pista de baile blanca'],['sweet16-head-table','Mesa principal de 16 años en rosa y dorado detrás de la pista de baile'],['lavender-floral-arch','Arco floral lavanda frente a sillas y un fondo para ceremonia']]
@@ -115,16 +117,15 @@ function page(L) {
   <div class="hero__lights" aria-hidden="true"><svg preserveAspectRatio="xMidYMin slice" focusable="false" xmlns='http://www.w3.org/2000/svg' width='1440' height='260' viewBox='0 0 1440 260'><g fill='none' stroke='#DDBE7E' stroke-opacity='.35' stroke-width='1.2'><path d='M-20 30 Q360 170 740 40'/><path d='M700 50 Q1080 190 1460 30'/></g><g fill='#F3D9A2'><circle cx='60' cy='62' r='3'/><circle cx='160' cy='92' r='3'/><circle cx='260' cy='111' r='3'/><circle cx='360' cy='118' r='3'/><circle cx='460' cy='112' r='3'/><circle cx='560' cy='94' r='3'/><circle cx='660' cy='64' r='3'/><circle cx='800' cy='77' r='3'/><circle cx='900' cy='107' r='3'/><circle cx='1000' cy='124' r='3'/><circle cx='1100' cy='127' r='3'/><circle cx='1200' cy='116' r='3'/><circle cx='1300' cy='91' r='3'/><circle cx='1400' cy='54' r='3'/></g></svg></div>
   <div class="hero__in">
     <div class="hero__copy">
-      <p class="kicker kicker--light">${t.heroKicker}</p>
-      <h1 id="h1" class="hero__h"><span class="line">${t.heroH1a}</span> <em class="line">${t.heroH1b}</em> <span class="line">${t.heroH1c}</span></h1>
+      <h1 id="h1" class="hero__h"><span class="kicker kicker--light hero__kw">${t.heroKicker}</span> <span class="line">${t.heroH1a}</span> <em class="line">${t.heroH1b}</em> <span class="line">${t.heroH1c}</span></h1>
       <p class="hero__sub">${t.heroSub}</p>
       <div class="hero__ctas"><a class="btn btn--marigold" href="#book">${t.ctaPrimary}</a><a class="btn btn--ghost" href="tel:${NAP.phoneE164}">${t.ctaCall}</a></div>
     </div>
-    <div class="hero__arches" aria-hidden="true">
-      <figure class="arch arch--a"><img src="${a('assets/img/ceremony-sage-green.webp')}" alt="" width="1200" height="1200" fetchpriority="high"></figure>
-      <figure class="arch arch--b"><img src="${a('assets/img/xv-red-white-backdrop.webp')}" alt="" width="1200" height="1600"></figure>
-      <figure class="arch arch--c"><img src="${a('assets/img/ceremony-lavender.webp')}" alt="" width="1200" height="1600"></figure>
-      <span class="spark spark--1"></span><span class="spark spark--2"></span>
+    <div class="hero__arches">
+      <figure class="arch arch--a"><img ${rs('ceremony-sage-green','(max-width: 900px) 55vw, 520px',1200,true)} alt="${esc(t.heroAlt[0])}" width="1200" height="1200"></figure>
+      <figure class="arch arch--b"><img ${rs('xv-red-white-backdrop','(max-width: 900px) 34vw, 280px',1200,true)} fetchpriority="low" alt="${esc(t.heroAlt[1])}" width="1200" height="1600"></figure>
+      <figure class="arch arch--c"><img ${rs('ceremony-lavender','(max-width: 900px) 34vw, 280px',1200,true)} fetchpriority="low" alt="${esc(t.heroAlt[2])}" width="1200" height="1600"></figure>
+      <span class="spark spark--1" aria-hidden="true"></span><span class="spark spark--2" aria-hidden="true"></span>
     </div>
   </div>
   <ul class="cred" aria-label="${L === 'es' ? 'Lo destacado' : 'Highlights'}">${t.cred.map(([n,l])=>`<li><strong>${n}</strong><span>${l}</span></li>`).join('')}</ul>
@@ -136,11 +137,11 @@ function page(L) {
     <header class="sec-head"><p class="kicker">${t.twoKicker}</p><h2 id="two-h">${t.twoH}</h2></header>
     <div class="two__grid">
       <article class="offer">
-        <div class="offer__img"><img src="${a('assets/img/quince-pink-gold-tables.webp')}" alt="${esc(t.hallImgAlt)}" width="1200" height="1600" loading="lazy"></div>
+        <div class="offer__img"><img ${rs('quince-pink-gold-tables','(max-width: 900px) 80vw, 560px')} alt="${esc(t.hallImgAlt)}" width="1200" height="1600" loading="lazy"></div>
         <div class="offer__body"><h3>${t.hallCardH}</h3><p>${t.hallCardP}</p><ul class="ticks">${t.hallCardList.map(x=>`<li>${x}</li>`).join('')}</ul><a class="link-arrow" href="#book">${t.hallCardCta}</a></div>
       </article>
       <article class="offer">
-        <div class="offer__img"><img src="${a('assets/img/lavender-floral-arch.webp')}" alt="${esc(t.rentImgAlt)}" width="1200" height="1600" loading="lazy"></div>
+        <div class="offer__img"><img ${rs('lavender-floral-arch','(max-width: 900px) 80vw, 560px')} alt="${esc(t.rentImgAlt)}" width="1200" height="1600" loading="lazy"></div>
         <div class="offer__body"><h3>${t.rentCardH}</h3><p>${t.rentCardP}</p><ul class="ticks">${t.rentCardList.map(x=>`<li>${x}</li>`).join('')}</ul><a class="link-arrow" href="#rentals">${t.rentCardCta}</a></div>
       </article>
     </div>
@@ -154,7 +155,7 @@ function page(L) {
       <div class="plan__map"><div class="plan__scroll" id="planScroll">${planFor(L).replace('<svg ','<svg id="floorplan" ').replace('role="img"','role="group"')}</div><p class="plan__hint" aria-hidden="true">${t.mapSwipe}</p></div>
       <div class="plan__chips" role="group" aria-label="${t.mapKicker}">${zoneKeys.map(k=>`<button type="button" class="chip${k==='dance'?' is-active':''}" data-zone="${k}" aria-pressed="${k==='dance'}">${t.zones[k].t}</button>`).join('')}</div>
       <aside class="plan__panel" aria-live="polite">
-        <div class="plan__photo"><img id="zoneImg" src="${a('assets/img/'+z0.img+'.webp')}" alt="${esc(z0.alt)}" width="1200" height="1600" loading="lazy"></div>
+        <div class="plan__photo"><img id="zoneImg" src="${a('assets/img/'+z0.img+'-600.webp')}" alt="${esc(z0.alt)}" width="1200" height="1600" loading="lazy"></div>
         <h3 id="zoneT">${z0.t}</h3><p id="zoneP">${z0.p}</p>
         <p class="plan__note">${t.mapNote}</p>
       </aside>
@@ -181,7 +182,7 @@ function page(L) {
 <section class="gal band band--night" aria-labelledby="gal-h">
   <div class="wrap">
     <header class="sec-head sec-head--light"><p class="kicker kicker--light">${t.galKicker}</p><h2 id="gal-h">${t.galH}</h2></header>
-    <div class="gal__grid">${gal.map(([n,alt],i)=>`<figure class="gal__item gal__item--${i+1}"><img src="${a('assets/img/'+n+'.webp')}" alt="${esc(alt)}" loading="lazy" width="1200" height="1600"></figure>`).join('')}</div>
+    <div class="gal__grid">${gal.map(([n,alt],i)=>`<figure class="gal__item gal__item--${i+1}"><img ${rs(n,'(max-width: 760px) 50vw, 390px')} alt="${esc(alt)}" loading="lazy" width="1200" height="1600"></figure>`).join('')}</div>
     <p class="gal__credit">${t.galCredit}</p>
   </div>
 </section>
@@ -191,13 +192,13 @@ function page(L) {
     <header class="sec-head"><p class="kicker">${t.revKicker}</p><h2 id="rev-h"><span class="stars" aria-hidden="true">★★★★★</span> ${t.revH}</h2>${t.revNote?`<p>${t.revNote}</p>`:''}</header>
     <div class="rev__grid" id="revGrid" role="region" aria-label="${t.revKicker}">${t.reviews.map(([q,n,c])=>`<figure class="quote"><blockquote lang="en"><p>“${esc(q)}”</p></blockquote><figcaption><strong>${esc(n)}</strong><span>${esc(c)}</span></figcaption></figure>`).join('')}</div>
     <p class="rev__hint" aria-hidden="true">${t.revSwipe}</p>
-    <p class="rev__more"><a class="link-arrow" href="${NAP.maps}" rel="noopener" target="_blank">${t.revLink}</a></p>
+    <p class="rev__more"><a class="link-arrow" href="${NAP.gbp}" rel="noopener" target="_blank">${t.revLink}</a></p>
   </div>
 </section>
 
 <section class="fam band band--ivory" aria-labelledby="fam-h">
   <div class="wrap fam__grid">
-    <figure class="fam__photo"><img src="${a('assets/img/gbp-02.webp')}" alt="${esc(t.zones.loadin.alt)}" width="1054" height="836" loading="lazy"><figcaption>${t.famAddr}</figcaption></figure>
+    <figure class="fam__photo"><img ${rs('gbp-02','(max-width: 900px) 132vw, 740px',1054)} alt="${esc(t.zones.loadin.alt)}" width="1054" height="836" loading="lazy"><figcaption>${t.famAddr}</figcaption></figure>
     <div class="fam__copy"><p class="kicker">${t.famKicker}</p><h2 id="fam-h">${t.famH}</h2><p>${t.famP1}</p>
       <blockquote class="fam__quote" lang="en"><p>“${t.famQuote}”</p><footer>${t.famQuoteBy}</footer></blockquote></div>
   </div>
@@ -313,5 +314,26 @@ ${E.faq.map(([q,ans]) => `- ${q} ${ans}`).join('\n')}
 - [Instagram](${NAP.instagram})
 - [Directions on Google Maps](${NAP.maps})
 `);
+// 404 page (Vercel serves dist/404.html for unknown paths)
+fs.writeFileSync(path.join(DIST,'404.html'), `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page not found | ${esc(NAP.name)}</title>
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main class="band band--night nf">
+  <div class="wrap">
+    <h1>That page isn't here.</h1>
+    <p>Visit the <a href="/">L&amp;N event hall and party rentals home page</a>, or call <a href="tel:${NAP.phoneE164}">${NAP.phoneDisplay}</a>.</p>
+    <p lang="es">Esta página no existe. Visita la <a href="/es/">página en español</a>.</p>
+  </div>
+</main>
+</body>
+</html>`);
 // vercel.json lives at the repo root
 console.log('built', fs.readdirSync(DIST));
