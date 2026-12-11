@@ -2,6 +2,16 @@
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 import { T, NAP } from './content.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+// Footer profile icons: Phosphor (MIT) brand glyphs, inlined so they take the footer colour.
+const icon = n => fs.readFileSync(path.join(ROOT,'build/icons',n+'.svg'),'utf8').replace('<svg ','<svg aria-hidden="true" focusable="false" width="22" height="22" ');
+const bbbMark = '<span class="soc__txt" aria-hidden="true">BBB</span>';
+const socials = L => [
+  ['facebook', NAP.facebook, 'Facebook', icon('facebook-logo')],
+  ['instagram', NAP.instagram, 'Instagram', icon('instagram-logo')],
+  ['google', NAP.gbp, L==='es' ? 'Google (reseñas)' : 'Google reviews', icon('google-logo')],
+  ['bbb', NAP.bbb, L==='es' ? 'Better Business Bureau (BBB)' : 'Better Business Bureau (BBB)', bbbMark],
+  ['chamber', NAP.chamber, L==='es' ? 'Cámara de Comercio de Carson City' : 'Carson City Chamber of Commerce', icon('handshake')],
+].map(([k,href,label,svg]) => `<li><a class="soc soc--${k}" href="${href}" rel="noopener" target="_blank" aria-label="${label}" title="${label}">${svg}</a></li>`).join('');
 const DIST = path.join(ROOT, 'dist');
 const SITE = 'https://www.lnpartyrentals.com'; // canonical host; the bare domain redirects here
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -70,7 +80,7 @@ function page(L) {
       knowsLanguage:['en','es'],
       makesOffer:['Event hall rental','Table and chair rentals','Glassware and plate rentals','Décor rentals','Tent rentals'].map(n=>({'@type':'Offer',itemOffered:{'@type':'Service',name:n}})),
       founder:[{'@type':'Person',name:'Norma Reddick'},{'@type':'Person',name:'Les Reddick'}],
-      hasMap:NAP.gbp, sameAs:[NAP.gbp,NAP.facebook,NAP.instagram] },
+      hasMap:NAP.gbp, sameAs:[NAP.gbp,NAP.facebook,NAP.instagram,NAP.bbb,NAP.chamber] },
     { '@type':'WebSite','@id':SITE+'/#website', url:SITE+'/', name:NAP.name, inLanguage:['en','es'], publisher:{'@id':SITE+'/#business'} },
     { '@type':'WebPage','@id':url+'#webpage', url, name:t.title, description:t.desc, inLanguage:L, isPartOf:{'@id':SITE+'/#website'}, about:{'@id':SITE+'/#business'} },
     faqLd ]};
@@ -243,7 +253,7 @@ function page(L) {
   <div class="wrap foot__grid">
     <div class="foot__brand"><img src="${a('assets/brand/ln-logo-primary-dark.svg')}" alt="${L === 'es' ? 'L&amp;N Party Rentals, renta para fiestas y salón de eventos' : 'L&amp;N Party Rentals and Event Hall'}" width="240" height="63" loading="lazy"><p>Banquet Hall · Salón de Fiestas</p></div>
     <address class="foot__nap"><strong>${esc(NAP.name)}</strong><br>${NAP.street}<br>${NAP.city}, ${NAP.region} ${NAP.zip}<br><a href="tel:${NAP.phoneE164}">${NAP.phoneDisplay}</a></address>
-    <div class="foot__links"><p>${t.footSocial}</p><a href="${NAP.facebook}" rel="noopener" target="_blank">Facebook</a><a href="${NAP.instagram}" rel="noopener" target="_blank">Instagram</a><a href="${NAP.maps}" rel="noopener" target="_blank">${t.footMaps}</a><a href="${t.otherHref}" hreflang="${t.other}" lang="${t.other}">${t.otherLabel}</a></div>
+    <div class="foot__links"><p>${t.footSocial}</p><ul class="socs">${socials(L)}</ul><a href="${NAP.maps}" rel="noopener" target="_blank">${t.footMaps}</a><a href="${t.otherHref}" hreflang="${t.other}" lang="${t.other}">${t.otherLabel}</a></div>
   </div>
   <div class="foot__legal wrap"><p>© <span id="yr">2026</span> ${esc(NAP.name)}. ${t.rights}</p><p class="foot__credit">${t.powered} <a href="https://digitalhorizon.dev/" rel="noopener" target="_blank">Digital Horizon</a></p></div>
 </footer>

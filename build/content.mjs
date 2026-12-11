@@ -8,6 +8,8 @@ export const NAP = {
   facebook: 'https://www.facebook.com/p/L-N-Party-Rentals-61551142182363/',
   instagram: 'https://www.instagram.com/l.npartyrentals/',
   gbp: 'https://www.google.com/maps?cid=4728763724043455711', // the business's own Google profile
+  bbb: 'https://www.bbb.org/us/nv/carson-city/profile/party-facilities/ln-party-rentals-1126-90052400',
+  chamber: 'https://www.carsoncitychamber.com/directory/business/l-and-n-party-rentals',
   maps: 'https://www.google.com/maps/search/?api=1&query=L%26N%20Party%20Rentals%2C%201770%20Dori%20Way%2C%20Carson%20City%2C%20NV%2089706',
 };
 
